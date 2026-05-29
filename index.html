@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LastBites - POS Integration & Smart Menu Simulator</title>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">🍲</span>
+                <div>
+                    <h1>LastBites <span class="badge">POS Integration</span></h1>
+                    <p class="subtitle">Real-time automation engine for zero-friction surplus food listing</p>
+                </div>
+            </div>
+            <div class="system-time-panel">
+                <div class="time-control-group">
+                    <span class="label">Simulator Time:</span>
+                    <span id="display-time" class="time-value">12:00 PM</span>
+                </div>
+                <div class="time-buttons">
+                    <button id="btn-advance-hour" class="btn btn-secondary btn-sm">+1 Hr</button>
+                    <button id="btn-advance-15" class="btn btn-secondary btn-sm">+15 Min</button>
+                    <button id="btn-reset-time" class="btn btn-danger btn-sm">Reset</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Column 1: Restaurant POS System (Simulator) -->
+            <section class="dashboard-card pos-section">
+                <div class="card-header">
+                    <div class="header-title">
+                        <span class="icon">💼</span>
+                        <div>
+                            <h2>POS Billing Terminal</h2>
+                            <p>Simulating Toast / Square transactions</p>
+                        </div>
+                    </div>
+                    <span class="status-indicator online">POS Connected</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="pos-info-banner">
+                        <p>💡 <strong>Kitchen Staff Action:</strong> Sell items normally at checkout. Watch stock levels drop below thresholds.</p>
+                    </div>
+
+                    <div class="inventory-table-container">
+                        <table class="pos-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Details</th>
+                                    <th>Initial</th>
+                                    <th>Sold</th>
+                                    <th>Stock</th>
+                                    <th class="actions-header">Simulate Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pos-inventory-list">
+                                <!-- Dynamic JS injection -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Column 2: Automation Control & Logging Engine -->
+            <section class="dashboard-card engine-section">
+                <div class="card-header">
+                    <div class="header-title">
+                        <span class="icon">⚡</span>
+                        <div>
+                            <h2>Rules & Sync Engine</h2>
+                            <p>Threshold actions & webhook triggers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body flex-col">
+                    <!-- Rule Creator/Viewer -->
+                    <div class="section-title-bar">
+                        <h3>Smart Listing Rules</h3>
+                        <span id="rules-count" class="counter-badge">3 Rules</span>
+                    </div>
+
+                    <div class="rules-container" id="rules-list">
+                        <!-- Dynamic rules injected here -->
+                    </div>
+
+                    <!-- Live Logging Console -->
+                    <div class="section-title-bar margin-top">
+                        <h3>Live Console Logs</h3>
+                        <button id="btn-clear-logs" class="btn btn-clear btn-sm">Clear Console</button>
+                    </div>
+                    <div class="console-wrapper">
+                        <div id="console-logs" class="console-output">
+                            <!-- Live updates streamed here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Column 3: LastBites Marketplace App (Consumer Facing) -->
+            <section class="dashboard-card marketplace-section">
+                <div class="card-header">
+                    <div class="header-title">
+                        <span class="icon">📱</span>
+                        <div>
+                            <h2>LastBites Marketplace</h2>
+                            <p>Consumer App view (Real-Time Feed)</p>
+                        </div>
+                    </div>
+                    <span class="status-indicator live">Sync Active</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="marketplace-info-banner">
+                        <p>🚀 <strong>Zero Friction:</strong> Surplus items listed here automatically by the Rules Engine. No manual staff effort.</p>
+                    </div>
+
+                    <div class="marketplace-feed" id="marketplace-feed">
+                        <!-- Dynamic listings shown here -->
+                        <div class="empty-marketplace">
+                            <span class="empty-icon">🍽️</span>
+                            <p>No active surplus listings. Advance the time or trigger rules to push stock onto the marketplace.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>LastBites POS Integration Proof of Concept • Built for Zero-Friction Merchant Onboarding</p>
+            <div class="footer-links">
+                <a href="pos_integration_guide.md" target="_blank" class="footer-link">📄 Open POS Integration Architecture Guide</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
